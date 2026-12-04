@@ -44,7 +44,7 @@ if (resize_mode)
     if (!surface_exists(surf_resize))
     {
         // TODO: Should args be patched
-        surf_resize = surface_create(320, 240);
+        surf_resize = surface_create(ceil(surf_w / 2), ceil(surf_h / 2));
     }
     surface_set_target(surf_resize);
     draw_clear_alpha(c_black, 0);

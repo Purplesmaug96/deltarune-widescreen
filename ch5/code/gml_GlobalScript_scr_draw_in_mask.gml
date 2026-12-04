@@ -40,7 +40,7 @@ function scr_draw_mask_reset()
 {
     gpu_set_blendenable(false);
     gpu_set_colorwriteenable(false, false, false, true);
-    ossafe_fill_rectangle(camerax(), cameray(), camerax() + 640, cameray() + 480, false);
+    ossafe_fill_rectangle(camerax(), cameray(), camerax() + camerawidth(), cameray() + cameraheight(), false);
     gpu_set_blendenable(true);
     gpu_set_colorwriteenable(true, true, true, true);
 }
