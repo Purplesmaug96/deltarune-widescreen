@@ -19,12 +19,16 @@ if (!ini_key_exists("GRAPHICS", "native_res")) {
 }
 if (global.native_res) {
     window_set_size(global.widescreen_width * (display_get_height() / 480), display_get_height());
+    global.native_res_mult = display_get_height() / 480;
     surface_resize(application_surface, global.widescreen_width * (display_get_height() / 480), display_get_height());
 }
 else {
     window_set_size(global.widescreen_width, 480);
+    global.native_res_mult = 1;
     surface_resize(application_surface, global.widescreen_width, 480);
 }
+
+global.native_res_div = 1 / global.native_res_mult;
 
 global.widescreen_mult = global.widescreen_width / 640;
 global.widescreen_div = 1 / global.widescreen_mult;
@@ -59,6 +63,12 @@ global.dynamic_trees = ini_read_real("GRAPHICS", "dynamic_trees", 1);
 if (!ini_key_exists("GRAPHICS", "dynamic_trees")) {
     ini_write_real("GRAPHICS", "dynamic_trees", global.dynamic_trees);
 }
+
+global.plat_shadow = ini_read_real("GRAPHICS", "plat_shadow", 1);
+if (!ini_key_exists("GRAPHICS", "plat_shadow")) {
+    ini_write_real("GRAPHICS", "plat_shadow", global.plat_shadow);
+}
+
 
 global.alt_attack_mode = ini_read_real("GAMEPLAY", "alt_attack_mode", 0);
 if (!ini_key_exists("GAMEPLAY", "alt_attack_mode")) {
