@@ -493,20 +493,27 @@ configmenuregistry[array_length(configmenuregistry)] = { name: "Auto-Run", func:
     obj_darkcontroller.configmenuregistry[index].extratext = global.flag[11] == 0 ? obj_darkcontroller._str_off : obj_darkcontroller._str_on;
 }, extratext: global.flag[11] == 0 ? obj_darkcontroller._str_off : obj_darkcontroller._str_on, col: c_white, input_callback: 0, draw_callback: 0 };
 
+// TODO: Put this somewhere better...
+if (variable_global_exists("widescreen_width")) {
+    configmenuregistry[array_length(configmenuregistry)] = { name: "Widescreen Mod Settings", func: function(index) {
+        obj_darkcontroller.configmenuregistry = [];
+        obj_darkcontroller.configmenuscrollstart = 0;
+        obj_darkcontroller.configmenu_stacked_menu = 1;
+        obj_darkcontroller.selectnoise = 1;
+        obj_darkcontroller._submenucoord_30_backup = global.submenucoord[30];
+        global.submenucoord[30] = 0;
+
+        obj_darkcontroller.configmenuregistry[array_length(obj_darkcontroller.configmenuregistry)] = { name: "Exit", func: function(index) {
+            obj_darkcontroller.cancelnoise = 1;
+            obj_darkcontroller.reloadconfigmenu();
+            global.submenucoord[30] = obj_darkcontroller._submenucoord_30_backup;
+        }, extratext: "", col: c_white, input_callback: 0, draw_callback: 0 };
+    }, extratext: "", col: c_white, input_callback: 0, draw_callback: 0 };
+}
+
 configmenuregistry[array_length(configmenuregistry)] = { name: "Return to Title", func: function(index) {
     game_restart_true();
     }, extratext: "", col: c_white, input_callback: 0, draw_callback: 0 };
-
-
-// TODO: Put this somewhere better...
-// if (variable_global_exists("widescreen_width")) {
-//     configmenuregistry[array_length(configmenuregistry)] = { name: "Widescreen Mod Settings", func: function(index) {
-//         obj_darkcontroller.configmenuregistry = [];
-//         obj_darkcontroller.configmenuscrollstart = 0;
-//         obj_darkcontroller.configmenu_stacked_menu = 1;
-//         obj_darkcontroller.selectnoise = 1;
-//         }, extratext: "", col: c_white, input_callback: 0, draw_callback: 0 };
-// }
 
 configmenuregistry[array_length(configmenuregistry)] = { name: "Exit", func: function(index) {
     obj_darkcontroller.m_quit = 1;
