@@ -111,28 +111,40 @@ if (player_visible)
             var _cx2 = shad_x;
             var _cy2 = shad_y + (cameraheight() - (shad_y - raw_cameray()));
             var hit = collision_line(_cx1, _cy1, _cx2, _cy2, obj_plat_floor, false, false);
+            var thing = obj_plat_floor;
             if (hit == noone) {
                 hit = collision_line(_cx1, _cy1, _cx2, _cy2, obj_plat_player.ground, false, false);
+                thing = obj_plat_player.ground
             }
 
             if (hit != noone) {
-                var lo = 0;
-                var hi = 1;
-            
-                // Narrow down the first point inside the hit instance
-                repeat (256) {
-                    var mid = (lo + hi) * 0.5;
-                    var px = lerp(_cx1, _cx2, mid);
-                    var py = lerp(_cy1, _cy2, mid);
-            
-                    if (position_meeting(px, py, hit)) {
-                        hi = mid;
-                    } else {
-                        lo = mid;
+                // TODO: put this somewhere better
+                function collision_line_point(x1, y1, x2, y2, obj, prec, notme) {
+                    var rr = collision_line(x1, y1, x2, y2, obj, prec, notme);
+                    var rx = x2;
+                    var ry = y2;
+                    if (rr != noone) {
+                        var p0 = 0;
+                        var p1 = 1;
+                        repeat (ceil(log2(point_distance(x1, y1, x2, y2))) + 1) {
+                            var np = p0 + (p1 - p0) * 0.5;
+                            var nx = x1 + (x2 - x1) * np;
+                            var ny = y1 + (y2 - y1) * np;
+                            var px = x1 + (x2 - x1) * p0;
+                            var py = y1 + (y2 - y1) * p0;
+                            var nr = collision_line(px, py, nx, ny, obj, prec, notme);
+                            if (nr != noone) {
+                                rr = nr;
+                                rx = nx;
+                                ry = ny;
+                                p1 = np;
+                            } else p0 = np;
+                        }
                     }
+                    return [rr, rx, ry];
                 }
-            
-                shad_y = lerp(_cy1, _cy2, hi);
+                var hitpos = collision_line_point(_cx1, _cy1, _cx2, _cy2, thing, false, false);
+                shad_y = hitpos[2]; // ry
             }
             else {
                 shad_draw = false;
