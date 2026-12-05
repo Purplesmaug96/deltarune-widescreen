@@ -69,6 +69,10 @@ if (!ini_key_exists("GRAPHICS", "plat_shadow")) {
     ini_write_real("GRAPHICS", "plat_shadow", global.plat_shadow);
 }
 
+global.shake_random = ini_read_real("GRAPHICS", "shake_random", 0);
+if (!ini_key_exists("GRAPHICS", "shake_random")) {
+    ini_write_real("GRAPHICS", "shake_random", global.shake_random);
+}
 
 global.alt_attack_mode = ini_read_real("GAMEPLAY", "alt_attack_mode", 0);
 if (!ini_key_exists("GAMEPLAY", "alt_attack_mode")) {
