@@ -104,7 +104,7 @@ if (player_visible)
         var shad_w = 40;
         var shad_h = 10;
 
-        var shad_draw = true;
+        var shad_draw = !targetmode;
         if (shad_outline_strength != 0) {
             var _cx1 = shad_x;
             var _cy1 = shad_y;
@@ -119,6 +119,7 @@ if (player_visible)
 
             if (hit != noone) {
                 // TODO: put this somewhere better
+                // Thanks, YellowAfterLife!
                 function collision_line_point(x1, y1, x2, y2, obj, prec, notme) {
                     var rr = collision_line(x1, y1, x2, y2, obj, prec, notme);
                     var rx = x2;
@@ -160,7 +161,7 @@ if (player_visible)
                 var x1 = shad_x - (shad_w / 2);
                 var y1 = shad_y - (shad_h / 2);
     
-                var thickness = 4;
+                var thickness = 2 * global.native_res_mult;
                 if (!surface_exists(shad_outline_surf)) {
                     var x2 = shad_x + (shad_w / 2);
                     var y2 = shad_y + (shad_h / 2);
