@@ -25,17 +25,17 @@ if (BGMADE == 1)
         {
             __WAVEMAG = BGMAGNITUDE - __WAVEMINUS;
         }
-        draw_background_part_ext(IMAGE_MENU, 0, i, __WAVEWIDTH, 1, sin((i / 8) + (BG_SINER / 30)) * __WAVEMAG, (-10 + i) - (BG_ALPHA * 20), 1, 1, image_blend, BG_ALPHA * 0.8);
-        draw_background_part_ext(IMAGE_MENU, 0, i, __WAVEWIDTH, 1, -sin((i / 8) + (BG_SINER / 30)) * __WAVEMAG, (-10 + i) - (BG_ALPHA * 20), 1, 1, image_blend, BG_ALPHA * 0.8);
+        draw_background_part_ext(IMAGE_MENU, 0, i, __WAVEWIDTH, 1, (sin((i / 8) + (BG_SINER / 30)) * __WAVEMAG) + global.widescreen_half_diff, (-10 + i) - (BG_ALPHA * 20), 1, 1, image_blend, BG_ALPHA * 0.8);
+        draw_background_part_ext(IMAGE_MENU, 0, i, __WAVEWIDTH, 1, (-sin((i / 8) + (BG_SINER / 30)) * __WAVEMAG) + global.widescreen_half_diff, (-10 + i) - (BG_ALPHA * 20), 1, 1, image_blend, BG_ALPHA * 0.8);
     }
     T_SINER_ADD = (sin(ANIM_SINER_B / 10) * 0.6) - 0.25;
     if (T_SINER_ADD >= 0)
     {
         TRUE_ANIM_SINER += T_SINER_ADD;
     }
-    draw_sprite_ext(IMAGE_MENU_ANIMATION, ANIM_SINER / 12, 0, ((10 - (BG_ALPHA * 20)) + __WAVEHEIGHT) - 70, 1, 1, 0, image_blend, BG_ALPHA * 0.46);
-    draw_sprite_ext(IMAGE_MENU_ANIMATION, (ANIM_SINER / 12) + 0.4, 0, ((10 - (BG_ALPHA * 20)) + __WAVEHEIGHT) - 70, 1, 1, 0, image_blend, BG_ALPHA * 0.56);
-    draw_sprite_ext(IMAGE_MENU_ANIMATION, (ANIM_SINER / 12) + 0.8, 0, ((10 - (BG_ALPHA * 20)) + __WAVEHEIGHT) - 70, 1, 1, 0, image_blend, BG_ALPHA * 0.7);
+    draw_sprite_ext(IMAGE_MENU_ANIMATION, (ANIM_SINER / 12), global.widescreen_half_diff, ((10 - (BG_ALPHA * 20)) + __WAVEHEIGHT) - 70, 1, 1, 0, image_blend, BG_ALPHA * 0.46);
+    draw_sprite_ext(IMAGE_MENU_ANIMATION, (ANIM_SINER / 12) + 0.4, global.widescreen_half_diff, ((10 - (BG_ALPHA * 20)) + __WAVEHEIGHT) - 70, 1, 1, 0, image_blend, BG_ALPHA * 0.56);
+    draw_sprite_ext(IMAGE_MENU_ANIMATION, (ANIM_SINER / 12) + 0.8, global.widescreen_half_diff, ((10 - (BG_ALPHA * 20)) + __WAVEHEIGHT) - 70, 1, 1, 0, image_blend, BG_ALPHA * 0.7);
 }
 for (i = 0; i < 3; i += 1)
 {
@@ -73,9 +73,9 @@ for (i = 0; i < 3; i += 1)
     {
         CONT_THIS = 7;
     }
-    BOX_X1 = 55;
+    BOX_X1 = 55 + global.widescreen_half_diff;
     BOX_Y1 = 55 + ((YL + YS) * i);
-    BOX_X2 = 55 + XL;
+    BOX_X2 = 55 + XL + global.widescreen_half_diff;
     BOX_Y2 = (55 + ((YL + YS) * i) + YL) - 1;
     draw_set_alpha(0.5);
     draw_set_color(c_black);
@@ -211,7 +211,7 @@ for (i = 0; i < 3; i += 1)
         if (MENUCOORD[MENU_NO] == 0)
         {
             draw_set_color(COL_B);
-            HEARTX = 75;
+            HEARTX = global.widescreen_half_diff + 75;
             HEARTY = 81 + ((YL + YS) * MENUCOORD[PREV_MENU]);
         }
         draw_text_shadow(BOX_X1 + 35, BOX_Y1 + 22, SELTEXT_A);
@@ -219,7 +219,7 @@ for (i = 0; i < 3; i += 1)
         if (MENUCOORD[MENU_NO] == 1)
         {
             draw_set_color(COL_B);
-            HEARTX = 165;
+            HEARTX = global.widescreen_half_diff + 165;
             HEARTY = 81 + ((YL + YS) * MENUCOORD[PREV_MENU]);
         }
         draw_text_shadow(BOX_X1 + 125, BOX_Y1 + 22, SELTEXT_B);
@@ -235,27 +235,27 @@ if (MENU_NO >= 0)
     {
         if (MENUCOORD[MENU_NO] >= 0 && MENUCOORD[MENU_NO] <= 2)
         {
-            HEARTX = 65;
+            HEARTX = global.widescreen_half_diff + 65;
             HEARTY = 72 + ((YL + YS) * MENUCOORD[MENU_NO]);
         }
         if (MENUCOORD[MENU_NO] == 3)
         {
-            HEARTX = 40;
+            HEARTX = global.widescreen_half_diff + 40;
             HEARTY = 195;
         }
         if (MENUCOORD[MENU_NO] == 4)
         {
-            HEARTX = 125;
+            HEARTX = global.widescreen_half_diff + 125;
             HEARTY = 195;
         }
         if (MENUCOORD[MENU_NO] == 5)
         {
-            HEARTX = 190;
+            HEARTX = global.widescreen_half_diff + 190;
             HEARTY = 195;
         }
         if (MENUCOORD[MENU_NO] == 6)
         {
-            HEARTX = 125;
+            HEARTX = global.widescreen_half_diff + 125;
             HEARTY = 215;
         }
     }
@@ -266,12 +266,8 @@ if (MENU_NO >= 0)
         {
             CANCELTEXT = scr_84_get_lang_string("DEVICE_MENU_slash_Draw_0_gml_190_0");
         }
-        draw_set_color(COL_A);
-        if (MENUCOORD[PREV_MENU] == 3)
-        {
-            draw_set_color(COL_B);
-        }
-        draw_text_shadow(80, 190, CANCELTEXT);
+        draw_set_color(MENUCOORD[PREV_MENU] == 3 ? COL_B : COL_A);
+        draw_text_shadow(80 + global.widescreen_half_diff, 190, CANCELTEXT);
     }
     if (MENU_NO == 0 || MENU_NO == 1)
     {
@@ -305,19 +301,19 @@ if (MENU_NO >= 0)
         {
             draw_set_color(COL_B);
         }
-        draw_text_shadow(54, 190, COPYTEXT);
+        draw_text_shadow(54 + global.widescreen_half_diff, 190, COPYTEXT);
         draw_set_color(COL_A);
         if (MENUCOORD[0] == 4)
         {
             draw_set_color(COL_B);
         }
-        draw_text_shadow(140, 190, ERASETEXT);
+        draw_text_shadow(140 + global.widescreen_half_diff, 190, ERASETEXT);
         draw_set_color(COL_A);
         if (MENUCOORD[0] == 5)
         {
             draw_set_color(COL_B);
         }
-        draw_text_shadow(204, 190, CHSELECTTEXT);
+        draw_text_shadow(204 + global.widescreen_half_diff, 190, CHSELECTTEXT);
         if (!global.is_console)
         {
             QUITTEXT = "End Program";
@@ -329,19 +325,11 @@ if (MENU_NO >= 0)
             {
                 QUITTEXT = string_upper(QUITTEXT);
             }
-            draw_set_color(COL_A);
-            if (MENUCOORD[0] == 7)
-            {
-                draw_set_color(COL_B);
-            }
-            draw_text_shadow(204, 210, QUITTEXT);
+            draw_set_color(MENUCOORD[0] == 7 ? COL_B : COL_A);
+            draw_text_shadow(204 + global.widescreen_half_diff, 210, QUITTEXT);
         }
-        draw_set_color(COL_A);
-        if (MENUCOORD[0] == 6)
-        {
-            draw_set_color(COL_B);
-        }
-        var lang_offset = 0;
+        draw_set_color(MENUCOORD[0] == 6 ? COL_B : COL_A);
+        var lang_offset = global.widescreen_half_diff;
         if (global.lang == "en")
         {
             lang_offset -= 2;
@@ -359,12 +347,12 @@ if (MENU_NO >= 0)
     {
         draw_set_alpha(0.4);
         draw_set_color(c_white);
-        draw_text_transformed(195, 230, "DELTARUNE " + version_text + "(C) Toby Fox 2018-2026 ", 0.5, 0.5, 0);
+        draw_text_transformed(195 + global.widescreen_half_diff, 230, "DELTARUNE " + version_text + "(C) Toby Fox 2018-2026 ", 0.5, 0.5, 0);
     }
     else
     {
         draw_set_color(COL_A);
-        draw_text_transformed(248, 230, version_text, 0.5, 0.5, 0);
+        draw_text_transformed(248 + global.widescreen_half_diff, 230, version_text, 0.5, 0.5, 0);
         draw_set_color(c_white);
     }
     scr_84_set_draw_font("main");
@@ -419,13 +407,13 @@ if (MENU_NO >= 0)
         }
     }
     draw_set_color(COL_B);
-    draw_text_shadow(40, 30, TEMPCOMMENT);
+    draw_text_shadow(40 + global.widescreen_half_diff, 30, TEMPCOMMENT);
     MESSAGETIMER -= 1;
     if (MENU_NO == 0)
     {
         if (MENUCOORD[0] == 7)
         {
-            HEARTX = 190;
+            HEARTX = global.widescreen_half_diff + 190;
             HEARTY = 215;
         }
     }
