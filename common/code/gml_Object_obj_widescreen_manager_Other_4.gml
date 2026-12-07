@@ -58,6 +58,17 @@ room_start_patch = function() {
             }
         }
     }
+
+    // If mainchara's not here, center it ourselves
+    var mainchara_exists = !(instance_exists(obj_mainchara) || (global.chapter >= 5 && instance_exists(obj_plat_camera)))
+    if (mainchara_exists && /* If the camera has already been moved, dont do it ourselves */ raw_camerax() == 0 && raw_cameray() == 0) {
+        if (camerawidth() > room_width) {
+            camerax_set((room_width - camerawidth()) / 2);
+        }
+        if (cameraheight() > room_height) {
+            cameray_set((room_height - cameraheight()) / 2);
+        }
+    }
 }
 
 room_start_patch();
