@@ -18,6 +18,14 @@ var c4 = (yy + hh) > room_height;
 if (c1 || c2 || c3 || c4) {
     var fade;
     switch (room) {
+        // TODO: Find a way to auto-detect this?
+        case room_krisroom:
+        case room_torbathroom:
+        case room_alphysclass:
+        case room_torielclass:
+        case room_school_unusedroom:
+            fade = false;
+            break;
         default:
             fade = true;
             break;
@@ -31,7 +39,6 @@ if (c1 || c2 || c3 || c4) {
             }
             d_rectangle_colour_alpha(fl, yy, 0, yy + hh, c_black, c_black, c_black, c_black, 1, 0, 0, 1, false);
         }
-
         if (c2) {
             var ft = max(yy, -fade_width);
             if (yy < ft) {
@@ -39,7 +46,6 @@ if (c1 || c2 || c3 || c4) {
             }
             d_rectangle_colour_alpha(xx, ft, xx + ww, 0, c_black, c_black, c_black, c_black, 1, 1, 0, 0, false);
         }
-
         if (c3) {
             var fr = min(xx + ww, room_width + fade_width);
             if (fr < xx + ww) {
@@ -47,13 +53,26 @@ if (c1 || c2 || c3 || c4) {
             }
             d_rectangle_colour_alpha(room_width, yy, fr, yy + hh, c_black, c_black, c_black, c_black, 0, 1, 1, 0, false);
         }
-
         if (c4) {
             var fb = min(yy + hh, room_height + fade_width);
             if (fb < yy + hh) {
                 d_rectangle_colour_alpha(xx, fb, xx + ww, yy + hh, c_black, c_black, c_black, c_black, 1, 1, 1, 1, false);
             }
             d_rectangle_colour_alpha(xx, room_height, xx + ww, fb, c_black, c_black, c_black, c_black, 0, 0, 1, 1, false);
+        }
+    } else {
+        draw_set_colour(c_black);
+        if (c1) {
+            d_rectangle(xx, yy, 0, yy + hh, false);
+        }
+        if (c2) {
+            d_rectangle(xx, yy, xx + ww, 0,  false);
+        }
+        if (c3) {
+            d_rectangle(room_width, yy, xx + ww, yy + hh, false);
+        }
+        if (c4) {
+            d_rectangle(xx, room_height, xx + ww, yy + hh,  false);
         }
     }
 

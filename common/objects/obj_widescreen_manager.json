@@ -32,6 +32,11 @@
       "CodeEntry": "gml_Object_obj_widescreen_manager_Draw_64"
     },
     {
+      "Category": "Draw",
+      "Subtype": "DrawEnd",
+      "CodeEntry": "gml_Object_obj_widescreen_manager_Draw_73"
+    },
+    {
       "Category": "Other",
       "Subtype": "RoomStart",
       "CodeEntry": "gml_Object_obj_widescreen_manager_Other_4"
