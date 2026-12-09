@@ -15,5 +15,7 @@ if (tile_fade == 1)
 }
 draw_set_alpha(darkamt);
 draw_set_color(c_black);
+xx = raw_camerax();
+yy = raw_cameray();
 draw_rectangle(xx, yy, xx + ww, yy + hh, false);
 draw_set_alpha(1);

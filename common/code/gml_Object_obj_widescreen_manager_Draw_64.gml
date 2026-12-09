@@ -51,6 +51,6 @@ if (scr_debug()) {
     draw_set_colour(c_lime);
     // TODO: Does this need to be averaged. (the outline)
     // Probably not.
-    d_rectangle_outlined(-_cam_x * magicx, -_cam_y * magicy, (room_width - _cam_x) * magicx, (room_height - _cam_y1) * magicy, (magicx + magicy) / 2);
+    d_rectangle_outlined(-_cam_x * magicx, -_cam_y * magicy, (room_width - _cam_x) * magicx, (room_height - _cam_y) * magicy, (magicx + magicy) / 2);
     draw_rectangle(_gui_mx, _gui_my, _gui_mx + 10, _gui_my + 10, false);
 }
