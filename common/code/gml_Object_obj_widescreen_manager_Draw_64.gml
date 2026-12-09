@@ -15,7 +15,7 @@ if (scr_debug()) {
         
         var _gui_w = display_get_gui_width();
         var _gui_h = display_get_gui_height();
-        ;
+
         var _gui_x = (x - _cam_x) * (_gui_w / _cam_w)
         var _gui_y = (y - _cam_y) * (_gui_h / _cam_h);
         
@@ -33,10 +33,24 @@ if (scr_debug()) {
             draw_text(_gui_x, _gui_y - 15, _obj_name + " (index " + string(object_index) + ", " + string(id) + ")");
         }
     }
-    
-    var _gui_mx = (mouse_x - _cam_x) * (_gui_w / _cam_w);
-    var _gui_my = (mouse_y - _cam_y) * (_gui_h / _cam_h);
+
+    var _cam = view_camera[0];
+    var _cam_x = camera_get_view_x(_cam);
+    var _cam_y = camera_get_view_y(_cam);
+    var _cam_w = camera_get_view_width(_cam);
+    var _cam_h = camera_get_view_height(_cam);
+
+    var _gui_w = display_get_gui_width();
+    var _gui_h = display_get_gui_height();
+
+    var magicx = (_gui_w / _cam_w);
+    var magicy = (_gui_h / _cam_h);
+    var _gui_mx = (mouse_x - _cam_x) * magicx;
+    var _gui_my = (mouse_y - _cam_y) * magicy;
     
     draw_set_colour(c_lime);
+    // TODO: Does this need to be averaged. (the outline)
+    // Probably not.
+    d_rectangle_outlined(-_cam_x * magicx, -_cam_y * magicy, (room_width - _cam_x) * magicx, (room_height - _cam_y1) * magicy, (magicx + magicy) / 2);
     draw_rectangle(_gui_mx, _gui_my, _gui_mx + 10, _gui_my + 10, false);
 }

@@ -112,3 +112,6 @@ switch_to_dw = function() {
     global.widescreen_half_diff = global._widescreen_half_diff;
     global.widescreen_quarter_diff = global._widescreen_quarter_diff;
 }
+
+// We need to make sure that Draw_0 is drawn first
+depth = 16000;

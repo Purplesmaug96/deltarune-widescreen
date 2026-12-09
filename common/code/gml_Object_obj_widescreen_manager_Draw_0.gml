@@ -1,6 +1,3 @@
-// TODO: Should this be a draw end?
-// Its a draw end currently so it will be not impossible to draw over but also can't be an accident
-
 var xx = raw_camerax();
 var yy = raw_cameray();
 var ww = camerawidth();
@@ -74,10 +71,5 @@ if (c1 || c2 || c3 || c4) {
         if (c4) {
             d_rectangle(xx, room_height, xx + ww, yy + hh,  false);
         }
-    }
-
-    if (scr_debug()) {
-        draw_set_colour(c_lime);
-        d_rectangle_outlined(0, 0, room_width - 1, room_height - 1, 1);
     }
 }
