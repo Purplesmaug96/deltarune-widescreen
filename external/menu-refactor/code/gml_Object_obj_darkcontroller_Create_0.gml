@@ -521,6 +521,8 @@ if (variable_global_exists("widescreen_width")) {
         obj_darkcontroller.selectnoise = 1;
         obj_darkcontroller._submenucoord_30_backup = global.submenucoord[30];
         global.submenucoord[30] = 0;
+        
+        obj_darkcontroller.configmenuregistry[array_length(obj_darkcontroller.configmenuregistry)] = { name: "DIVIDER", func: 0, extratext: "", col: c_white, input_callback: 0, draw_callback: 0 };
 
         obj_darkcontroller.configmenuregistry[array_length(obj_darkcontroller.configmenuregistry)] = { name: "Exit", func: function(index) {
             obj_darkcontroller.cancelnoise = 1;

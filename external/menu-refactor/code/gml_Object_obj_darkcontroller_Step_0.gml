@@ -187,6 +187,9 @@ if (global.interact == 5)
             muschange = 0;
             audchange = 0;
             m_quit = 0;
+
+            while (configmenuregistry[global.submenucoord[30]].func == 0) { global.submenucoord[30]++; }
+
             var crlen = array_length(configmenuregistry) - 1;
             if (configmenu_input_callback == 0) {
                 if (up_p())
@@ -195,6 +198,14 @@ if (global.interact == 5)
                     global.submenucoord[30]--;
                     if ((global.submenucoord[30] - configmenuscrollstart) < 0) configmenuscrollstart--;
 
+                    if (global.submenucoord[30] < 0) {
+                        global.submenucoord[30] = crlen;
+                        configmenuscrollstart = max(crlen - 6, 0);
+                    }
+
+                    if (configmenuregistry[global.submenucoord[30]].func == 0) global.submenucoord[30]--;
+
+                    // TODO: Why doesnt this have to be done twice on down
                     if (global.submenucoord[30] < 0) {
                         global.submenucoord[30] = crlen;
                         configmenuscrollstart = max(crlen - 6, 0);
@@ -210,6 +221,8 @@ if (global.interact == 5)
                         global.submenucoord[30] = 0;
                         configmenuscrollstart = 0;
                     }
+
+                    if (configmenuregistry[global.submenucoord[30]].func == 0) global.submenucoord[30]++;
                 }
                 if (button1_p() && onebuffer < 0)
                 {

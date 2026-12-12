@@ -131,7 +131,9 @@ if (global.menuno == 6)
             var _heartXPos = (global.lang == "en") ? (xx + 145) : (xx + 125);
 
             draw_set_color(c_white);
-            draw_text(xx + 270, yy + 100, string_hash_to_newline(stringsetloc("CONFIG", "obj_darkcontroller_slash_Draw_0_gml_74_0")));
+            var raw_xx = raw_camerax();
+            var config_text = string_hash_to_newline(stringsetloc("CONFIG", "obj_darkcontroller_slash_Draw_0_gml_74_0"));
+            draw_text((raw_xx + (camerawidth() / 2)) - (string_width(config_text) / 2), yy + 100, config_text);
             
             var scroll_max = array_length(configmenuregistry) - 1;
             var scroll_one_offset = (365 - 160) / scroll_max;
@@ -162,7 +164,7 @@ if (global.menuno == 6)
                 }
                 else {
                     draw_set_colour(configmenuregistry[i].col);
-                    draw_text(_xPos, _yPos, configmenuregistry[i].name);
+                    draw_text(configmenuregistry[i].func == 0 ? (raw_xx + (camerawidth() / 2)) - (string_width(configmenuregistry[i].name) / 2) : _xPos, _yPos, configmenuregistry[i].name);
                     draw_text(_selectXPos, _yPos, configmenuregistry[i].extratext);
                 }
             }
