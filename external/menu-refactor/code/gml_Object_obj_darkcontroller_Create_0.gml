@@ -380,6 +380,25 @@ configmenuregistry[array_length(configmenuregistry)] = { name: "Music Volume", f
         }
 }, draw_callback: 0 };*/
 
+configmenuregistry[array_length(configmenuregistry)] = { name: "Language", func: function(index) {
+    obj_darkcontroller.selectnoise = 1;
+    
+    var choice_data = global.lang == "en" ? "ja" : "en";
+    show_debug_message("switch lang: " + choice_data);
+    if (ossafe_file_exists("true_config.ini"))
+    {
+        ossafe_ini_open("true_config.ini");
+        ini_write_string("LANG", "LANG", choice_data);
+        ossafe_ini_close();
+    }
+    global.lang = choice_data;
+    global.chemg_menu_depth = 0;
+    scr_84_init_localization();
+    // room_restart()
+    
+    obj_darkcontroller.configmenuregistry[index].extratext = global.lang == "en" ? "English" : "日本語";
+}, extratext: (global.lang == "en" ? "English" : "日本語"), col: c_white, input_callback: 0, draw_callback: 0 };
+
 configmenuregistry[array_length(configmenuregistry)] = { name: "Controls", func: function(index) {
     obj_darkcontroller.selectnoise = 1;
     // TODO: Make a proper new controls menu
