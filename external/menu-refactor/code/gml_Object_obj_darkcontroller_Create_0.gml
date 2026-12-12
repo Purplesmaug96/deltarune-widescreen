@@ -522,7 +522,16 @@ if (variable_global_exists("widescreen_width")) {
         obj_darkcontroller._submenucoord_30_backup = global.submenucoord[30];
         global.submenucoord[30] = 0;
         
-        obj_darkcontroller.configmenuregistry[array_length(obj_darkcontroller.configmenuregistry)] = { name: "DIVIDER", func: 0, extratext: "", col: c_white, input_callback: 0, draw_callback: 0 };
+        obj_darkcontroller.configmenuregistry[array_length(obj_darkcontroller.configmenuregistry)] = { name: "DEBUG", func: 0, extratext: "", col: c_white, input_callback: 0, draw_callback: 0 };
+
+        obj_darkcontroller.configmenuregistry[array_length(obj_darkcontroller.configmenuregistry)] = { name: "DEBUG", func: function(index) {
+            if (!global.debug) obj_darkcontroller.selectnoise = 1;
+            else obj_darkcontroller.cancelnoise = 1;
+        
+            global.debug = !global.debug;
+        
+            obj_darkcontroller.configmenuregistry[index].extratext = global.debug ? obj_darkcontroller._str_on : obj_darkcontroller._str_off;
+        }, extratext: global.debug ? obj_darkcontroller._str_on : obj_darkcontroller._str_off, col: c_white, input_callback: 0, draw_callback: 0 };
 
         obj_darkcontroller.configmenuregistry[array_length(obj_darkcontroller.configmenuregistry)] = { name: "Exit", func: function(index) {
             obj_darkcontroller.cancelnoise = 1;
