@@ -222,7 +222,7 @@ if (global.interact == 5)
                 if (button2_p() && twobuffer < 0)
                 {
                     if (configmenu_stacked_menu == 0) m_quit = 1;
-                    else reloadconfigmenu();
+                    else { reloadconfigmenu(); global.submenucoord[30] = _submenucoord_30_backup; }
                     cancelnoise = 1;
                 }
             }
