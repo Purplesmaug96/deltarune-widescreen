@@ -133,10 +133,11 @@ room_start_patch = function() {
         return;
     }
 
-    // room_width *= global.widescreen_mult;
+    var views_enabled = 0;
     for (var i = 0; i < 8; i++) {
         if (view_enabled && view_visible[i])
         {
+            views_enabled++;
             var current_view_w = camera_get_view_width(view_camera[i]);
             var current_view_h = camera_get_view_height(view_camera[i]);
             // On some persistent rooms, the guard can fail to do its job, so we have another!
@@ -147,6 +148,11 @@ room_start_patch = function() {
             }
         }
     }
+
+    if (views_enabled == 0) {
+        debug_message(room_get_name(room) + " doesnt have any enabled/visible views, this will cause problems");
+    }
+
     if (global.target_fps != 30) {
         game_set_speed(global.target_fps, gamespeed_fps);
         room_speed = global.target_fps;

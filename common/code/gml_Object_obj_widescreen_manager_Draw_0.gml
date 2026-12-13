@@ -28,6 +28,10 @@ if (c1 || c2 || c3 || c4) {
             break;
     }
 
+    if (string_starts_with(room_get_name(room), "room_shop")) {
+        exit;
+    }
+
     if (fade) {
         if (c1) {
             var fl = max(xx, -fade_width);
