@@ -2,7 +2,24 @@ if (scr_debug()) {
     // draw_set_font(fnt_comicsans);
     draw_set_colour(c_red);
     draw_set_font(fnt_small);
-    scr_84_draw_text_outline(global._debugplus_chemg_x, global._debugplus_chemg_y + 16 + (8 * global._debugplus_counter), "DELTARUNE Widescreen ver " + global.widescreen_mod_ver + "\nChapter: " + string(global.chapter) + "\ndarkzone: " + string(global.darkzone) + "\ncamerax: " + string(camerax(0)) + "\ncameray: " + string(cameray(0)) + "\nraw_camerax: " + string(raw_camerax(0)) + "\nraw_cameray: " + string(raw_cameray(0)) + "\nwidescreen_width: " + string(global.widescreen_width) + "\nwidescreen_mult: " + string(global.widescreen_mult) + "\nwidescreen_div: " + string(global.widescreen_div) + "\nwidescreen_diff: " + string(global.widescreen_diff) + (variable_global_exists("menuno") ? ("\nmenuno: " + string(global.menuno)) : "") + "\nTarget FPS: " + string(global.target_fps) + "\nFPS: " + string(fps));
+
+    var txt = "DELTARUNE Widescreen ver " + global.widescreen_mod_ver;
+    txt += "\nChapter: " + string(global.chapter);
+    txt += "\ndarkzone: " + string(global.darkzone);
+    txt += "\ncamerax: " + string(camerax(0));
+    txt += "\ncameray: " + string(cameray(0));
+    txt += "\nraw_camerax: " + string(raw_camerax(0));
+    txt += "\nraw_cameray: " + string(raw_cameray(0));
+    txt += "\ncamerawidth: " + string(camerawidth(0));
+    txt += "\ncameraheight: " + string(cameraheight(0));
+    txt += "\nwidescreen_mult: " + string(global.widescreen_mult);
+    txt += "\nwidescreen_div: " + string(global.widescreen_div);
+    txt += "\nwidescreen_diff: " + string(global.widescreen_diff);
+    if (variable_global_exists("menuno")) txt += "\nmenuno: " + string(global.menuno);
+    txt += "\nTarget FPS: " + string(global.target_fps);
+    txt += "\nFPS: " + string(fps);
+
+    scr_84_draw_text_outline(global._debugplus_chemg_x, global._debugplus_chemg_y + 16 + (8 * global._debugplus_counter), txt);
     
     with (all) {
         if (object_index == obj_widescreen_manager) continue; 
