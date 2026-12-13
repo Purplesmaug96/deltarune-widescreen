@@ -11,6 +11,8 @@ else if (battlealpha > 0)
 }
 draw_set_alpha(battlealpha);
 draw_set_color(c_black);
+xx = raw_camerax();
+yy = raw_cameray();
 draw_rectangle(xx, yy, xx + ww, yy + hh, false);
 draw_set_alpha(1);
 if (instance_exists(obj_caterpillarchara))
