@@ -1,7 +1,7 @@
 if (con < 400)
 {
     // TODO: Raw or normal? Figure out later
-    if (con == 1 && raw_camerax() >= (xx - 13) && raw_camerax() <= (xx + 20) && global.interact == 0)
+    if (con == 1 && camerax() >= (xx - 13) && raw_camerax() <= (xx + 20) && global.interact == 0)
     {
         camerax_set(xx - 10);
         global.interact = 1;
