@@ -126,7 +126,7 @@ room_start_patch = function() {
     }
     else {
         // Stop, we've already patched it.
-        debug_message("obj_widescreen_manager.room_start_patch (Room Start event) called twice in same room");
+        debug_message("obj_widescreen_manager.room_start_patch (Room Start event) called twice in " + room_get_name(room));
         return;
     }
 
@@ -136,8 +136,11 @@ room_start_patch = function() {
         {
             var current_view_w = camera_get_view_width(view_camera[i]);
             var current_view_h = camera_get_view_height(view_camera[i]);
-            camera_set_view_size(view_camera[i], current_view_w * global.widescreen_mult, current_view_h);
-            view_wport[i] = view_wport[i] * global.widescreen_mult;
+            // On some persistent rooms, the guard can fail to do its job, so we have another!
+            if (current_view_w < global.widescreen_width) {
+                camera_set_view_size(view_camera[i], current_view_w * global.widescreen_mult, current_view_h);
+                view_wport[i] = view_wport[i] * global.widescreen_mult;
+            }
         }
     }
     if (global.target_fps != 30) {
