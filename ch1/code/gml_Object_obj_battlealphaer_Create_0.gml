@@ -37,6 +37,8 @@ if (fadeplease == 1)
     }
 }
 
+obj_widescreen_manager.room_start_patch();
+
 xx = raw_camerax();
 yy = raw_cameray();
 ww = camerawidth();
