@@ -130,7 +130,7 @@ room_start_patch = function() {
     else {
         // Stop, we've already patched it.
         debug_message("obj_widescreen_manager.room_start_patch (Room Start event) called twice in " + room_get_name(room));
-        return;
+        if (!(global.chapter == 1 && instance_exists(obj_forestmaze_controller))) return;
     }
 
     var views_enabled = 0;
