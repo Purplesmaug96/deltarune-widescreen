@@ -12,6 +12,9 @@ if (scr_debug()) {
     txt += "\nraw_cameray: " + string(raw_cameray(0));
     txt += "\ncamerawidth: " + string(camerawidth(0));
     txt += "\ncameraheight: " + string(cameraheight(0));
+    txt += "\nwidescreen_aspect: " + string(global.widescreen_aspect);
+    var current_aspect = camerawidth(0) / cameraheight(0);
+    txt += "\ncurrent_aspect: " + string(current_aspect);
     txt += "\nwidescreen_mult: " + string(global.widescreen_mult);
     txt += "\nwidescreen_div: " + string(global.widescreen_div);
     txt += "\nwidescreen_diff: " + string(global.widescreen_diff);

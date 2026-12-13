@@ -9,6 +9,9 @@ else {
 
 global.widescreen_half_width = global.widescreen_width / 2;
 
+global.widescreen_aspect = global.widescreen_width / 480;
+global.default_aspect = 4 / 3;
+
 if (!ini_key_exists("GRAPHICS", "widescreen_width")) {
     ini_write_real("GRAPHICS", "widescreen_width", 0);
 }
@@ -137,7 +140,8 @@ room_start_patch = function() {
             var current_view_w = camera_get_view_width(view_camera[i]);
             var current_view_h = camera_get_view_height(view_camera[i]);
             // On some persistent rooms, the guard can fail to do its job, so we have another!
-            if (current_view_w < global.widescreen_width) {
+            var current_aspect = current_view_w / current_view_h;
+            if (current_aspect = global.default_aspect) {
                 camera_set_view_size(view_camera[i], current_view_w * global.widescreen_mult, current_view_h);
                 view_wport[i] = view_wport[i] * global.widescreen_mult;
             }
