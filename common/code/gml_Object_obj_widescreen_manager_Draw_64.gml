@@ -23,7 +23,9 @@ if (scr_debug()) {
     txt += "\nFPS: " + string(fps);
 
     scr_84_draw_text_outline(global._debugplus_chemg_x, global._debugplus_chemg_y + 16 + (8 * global._debugplus_counter), txt);
-    
+
+    _draw_64_obj_view_xoff = 0;
+
     with (all) {
         if (object_index == obj_widescreen_manager) continue; 
         
@@ -50,7 +52,9 @@ if (scr_debug()) {
         if (mouse_collision) {
             draw_set_color(c_white);
             var _obj_name = object_get_name(object_index);
-            draw_text(_gui_x, _gui_y - 15, _obj_name + " (index " + string(object_index) + ", " + string(id) + ")");
+            var txt = _obj_name + " (index " + string(object_index) + ", " + string(id) + ")";
+            draw_text(_gui_x + obj_widescreen_manager._draw_64_obj_view_xoff, _gui_y - 15, txt);
+            obj_widescreen_manager._draw_64_obj_view_xoff += string_width(txt);
         }
     }
 
