@@ -102,6 +102,8 @@ if (room == room_forest_dancers1 || room == room_cc_4f)
     }
 }
 
+obj_widescreen_manager.room_start_patch();
+
 xx = raw_camerax();
 yy = raw_cameray();
 ww = camerawidth();
