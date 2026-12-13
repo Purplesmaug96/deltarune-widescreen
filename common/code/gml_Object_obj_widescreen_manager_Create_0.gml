@@ -141,9 +141,9 @@ room_start_patch = function() {
             var current_view_h = camera_get_view_height(view_camera[i]);
             // On some persistent rooms, the guard can fail to do its job, so we have another!
             var current_aspect = current_view_w / current_view_h;
-            if (current_aspect = global.default_aspect) {
+            if (current_aspect == global.default_aspect) {
                 camera_set_view_size(view_camera[i], current_view_w * global.widescreen_mult, current_view_h);
-                view_wport[i] = view_wport[i] * global.widescreen_mult;
+                view_wport[i] *= global.widescreen_mult;
             }
         }
     }
