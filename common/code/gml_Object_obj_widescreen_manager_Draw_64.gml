@@ -46,7 +46,7 @@ if (scr_debug()) {
         
         var mouse_collision = point_in_rectangle(_gui_mx, _gui_my, _gui_x - 5, _gui_y - 5, _gui_x + 5, _gui_y + 5);
         
-        draw_set_color(sprite_index == -1 ? c_yellow : c_red);
+        draw_set_color(sprite_index == -1 || !visible ? c_yellow : c_red);
         draw_rectangle(_gui_x - 5, _gui_y - 5, _gui_x + 5, _gui_y + 5, !mouse_collision);
         
         if (mouse_collision) {
