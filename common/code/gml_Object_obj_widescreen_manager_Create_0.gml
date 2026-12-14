@@ -84,7 +84,12 @@ if (!ini_key_exists("GAMEPLAY", "alt_attack_mode")) {
 
 global.debug = ini_read_real("DEBUG", "debug", 0);
 if (!ini_key_exists("DEBUG", "debug")) {
-    ini_write_real("DEBUG", "debug", 0);
+    ini_write_real("DEBUG", "debug", global.debug);
+}
+
+global.debug_show_collisions = ini_read_real("DEBUG", "debug_show_collisions", 0);
+if (!ini_key_exists("DEBUG", "debug_show_collisions")) {
+    ini_write_real("DEBUG", "debug_show_collisions", global.debug_show_collisions);
 }
 
 ossafe_ini_close();

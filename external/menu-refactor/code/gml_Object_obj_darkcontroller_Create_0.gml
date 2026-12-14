@@ -524,7 +524,7 @@ if (variable_global_exists("widescreen_width")) {
         
         obj_darkcontroller.configmenuregistry[array_length(obj_darkcontroller.configmenuregistry)] = { name: "DEBUG", func: 0, extratext: "", col: c_white, input_callback: 0, draw_callback: 0 };
 
-        obj_darkcontroller.configmenuregistry[array_length(obj_darkcontroller.configmenuregistry)] = { name: "DEBUG", func: function(index) {
+        obj_darkcontroller.configmenuregistry[array_length(obj_darkcontroller.configmenuregistry)] = { name: "Debug Mode", func: function(index) {
             if (!global.debug) obj_darkcontroller.selectnoise = 1;
             else obj_darkcontroller.cancelnoise = 1;
         
@@ -532,6 +532,20 @@ if (variable_global_exists("widescreen_width")) {
         
             obj_darkcontroller.configmenuregistry[index].extratext = global.debug ? obj_darkcontroller._str_on : obj_darkcontroller._str_off;
         }, extratext: global.debug ? obj_darkcontroller._str_on : obj_darkcontroller._str_off, col: c_white, input_callback: 0, draw_callback: 0 };
+
+        obj_darkcontroller.configmenuregistry[array_length(obj_darkcontroller.configmenuregistry)] = { name: "Show Collisions", func: function(index) {
+            if (!global.debug_show_collisions) obj_darkcontroller.selectnoise = 1;
+            else obj_darkcontroller.cancelnoise = 1;
+        
+            global.debug_show_collisions = !global.debug_show_collisions;
+
+            with (obj_solidblock) {
+                visible = global.debug_show_collisions;
+                depth = 16000;
+            }
+        
+            obj_darkcontroller.configmenuregistry[index].extratext = global.debug_show_collisions ? obj_darkcontroller._str_on : obj_darkcontroller._str_off;
+        }, extratext: global.debug_show_collisions ? obj_darkcontroller._str_on : obj_darkcontroller._str_off, col: c_white, input_callback: 0, draw_callback: 0 };
 
         obj_darkcontroller.configmenuregistry[array_length(obj_darkcontroller.configmenuregistry)] = { name: "Exit", func: function(index) {
             obj_darkcontroller.cancelnoise = 1;
