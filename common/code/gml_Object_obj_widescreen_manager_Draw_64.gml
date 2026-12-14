@@ -27,7 +27,7 @@ if (scr_debug()) {
     _draw_64_obj_view_xoff = 0;
 
     with (all) {
-        if (object_index == obj_widescreen_manager) continue; 
+        if (object_index == obj_widescreen_manager || scr_outside_camera_verbose(x, x, y, y, 0, 0)) continue; 
         
         var _cam = view_camera[0];
         var _cam_x = camera_get_view_x(_cam);
