@@ -21,7 +21,7 @@ if (room == room_dark_chase2)
         instance_destroy();
     }
 }
-else if (room == room_dark_chase1)
+else if (room == room_dark_chase1 || room == room_forest_chase1 || room == room_forest_chase2)
 {
     // TODO: This might affect bullet density
     if (x >= (raw_camerax() + camerawidth()))
