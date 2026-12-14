@@ -52,6 +52,9 @@ if (scr_debug()) {
         if (mouse_collision) {
             var _obj_name = object_get_name(object_index);
             var txt = _obj_name + " (index " + string(object_index) + ", " + string(id) + ")";
+            txt += "\nx: " + string(x);
+            txt += "\ny: " + string(y);
+
             draw_set_colour(#0f0f0f);
             draw_rectangle(_gui_x + obj_widescreen_manager._draw_64_obj_view_xoff + 10, _gui_y + 10, _gui_x + obj_widescreen_manager._draw_64_obj_view_xoff + string_width(txt) + 17.5, _gui_y + string_height(txt) + 17.5, false);
             draw_set_colour(#008fff);
