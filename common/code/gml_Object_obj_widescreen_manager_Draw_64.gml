@@ -50,11 +50,15 @@ if (scr_debug()) {
         draw_rectangle(_gui_x - 5, _gui_y - 5, _gui_x + 5, _gui_y + 5, !mouse_collision);
         
         if (mouse_collision) {
-            draw_set_color(c_white);
             var _obj_name = object_get_name(object_index);
             var txt = _obj_name + " (index " + string(object_index) + ", " + string(id) + ")";
-            draw_text(_gui_x + obj_widescreen_manager._draw_64_obj_view_xoff, _gui_y - 15, txt);
-            obj_widescreen_manager._draw_64_obj_view_xoff += string_width(txt);
+            draw_set_colour(#0f0f0f);
+            draw_rectangle(_gui_x + obj_widescreen_manager._draw_64_obj_view_xoff + 10, _gui_y + 10, _gui_x + obj_widescreen_manager._draw_64_obj_view_xoff + string_width(txt) + 17.5, _gui_y + string_height(txt) + 17.5, false);
+            draw_set_colour(#008fff);
+            draw_rectangle(_gui_x + obj_widescreen_manager._draw_64_obj_view_xoff + 10, _gui_y + 10, _gui_x + obj_widescreen_manager._draw_64_obj_view_xoff + string_width(txt) + 17.5, _gui_y + string_height(txt) + 17.5, true);
+            draw_set_colour(c_white);
+            draw_text(_gui_x + obj_widescreen_manager._draw_64_obj_view_xoff + 15, _gui_y + 15, txt);
+            obj_widescreen_manager._draw_64_obj_view_xoff += string_width(txt) + 15;
         }
     }
 
