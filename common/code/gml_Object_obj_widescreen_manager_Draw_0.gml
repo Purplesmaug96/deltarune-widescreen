@@ -28,6 +28,14 @@ if (c1 || c2 || c3 || c4) {
             break;
     }
 
+    switch (global.chapter) {
+        case 1:
+            switch (room) {
+                case room_cc_throneroom:
+                    fade = false;
+            }
+    }
+
     if (string_starts_with(room_get_name(room), "room_shop")) {
         exit;
     }
