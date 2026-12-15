@@ -145,17 +145,19 @@ if (shakecon == 3)
 }
 if (shakecon == 4)
 {
+    var offx = -global.widescreen_half_diff;
     if (shakeamt >= 0)
     {
-        camerax_set((0 - random(shakeamt)) + random(shakeamt) + global.widescreen_half_diff);
-        cameray_set((0 - random(shakeamt)) + random(shakeamt));
+        camerax_set(offx + (-random(shakeamt)) + random(shakeamt));
+        cameray_set((-random(shakeamt)) + random(shakeamt));
         shakeamt -= 0.5;
     }
     else
     {
-        camerax_set(global.widescreen_half_diff);
+        camerax_set(offx);
         cameray_set(0);
         shakecon = 0;
+        obj_mainchara.cutscene = 0;
     }
 }
 if (rectcon == 1)
