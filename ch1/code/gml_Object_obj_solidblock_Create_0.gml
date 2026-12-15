@@ -1,0 +1,1 @@
+visible = global.debug_show_collisions;
