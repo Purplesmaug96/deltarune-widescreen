@@ -33,6 +33,8 @@ if (c1 || c2 || c3 || c4) {
             switch (room) {
                 case room_cc_throneroom:
                     fade = false;
+                case room_cc_fountain:
+                    fade = false;
             }
     }
 
