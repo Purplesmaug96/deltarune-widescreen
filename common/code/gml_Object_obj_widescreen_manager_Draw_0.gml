@@ -35,6 +35,8 @@ if (c1 || c2 || c3 || c4) {
                     fade = false;
                 case room_cc_fountain:
                     fade = false;
+                case room_myroom_dark:
+                    fade = false;
             }
     }
 
