@@ -20,13 +20,14 @@ if (!cutscene && !instance_exists(obj_shake)/* && (global.darkzone ? true : glob
         ht += 17;
     }
 
-    if (noclip) {
-        camerax_set(wd);
-        cameray_set(ht);
+    var newcx = noclip ? wd : (view_w > room_width ? -(view_w - room_width) / 2 : clamp(wd, 0, room_width - view_w));
+    var newcy = noclip ? ht : (view_h > room_height ? -(view_h - room_height) / 2 : clamp(ht, 0, room_height - view_h));
+
+    if (newcx != raw_camerax()) {
+        camerax_set(newcx);
     }
-    else {
-        camerax_set(view_w > room_width ? -(view_w - room_width) / 2 : clamp(wd, 0, room_width - view_w));
-        cameray_set(view_h > room_height ? -(view_h - room_height) / 2 : clamp(ht, 0, room_height - view_h));
+    if (newcy != raw_cameray()) {
+        cameray_set(newcy);
     }
 }
 
