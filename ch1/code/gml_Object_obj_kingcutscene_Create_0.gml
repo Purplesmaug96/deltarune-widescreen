@@ -33,7 +33,7 @@ if (global.plot >= 240)
 else
 {
     global.interact = 1;
-    camerax_set(global.widescreen_half_diff);
+    camerax_set(-global.widescreen_half_diff);
     with (obj_npc_facing)
     {
         instance_destroy();

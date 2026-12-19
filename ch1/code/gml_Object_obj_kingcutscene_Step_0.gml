@@ -957,7 +957,7 @@ if (con >= 76 && con < 150)
     {
         if (part == 0)
         {
-            camerax_set(360 + global.xoff + global.widescreen_half_diff);
+            camerax_set(360 + global.xoff - global.widescreen_half_diff);
             k = scr_dark_marker(0, 0, spr_krisb_idle);
             s = scr_dark_marker(0, 0, spr_susieb_idle_serious);
             r = scr_dark_marker(0, 0, spr_ralseib_idle);
@@ -1555,12 +1555,12 @@ if (con >= 76 && con < 150)
     }
     if (con == 145)
     {
-        if (raw_camerax() > 0)
+        if (raw_camerax() > -global.widescreen_half_diff)
         {
             camerax_set(raw_camerax() + (k.hspeed * 2));
-            if (raw_camerax() <= 0)
+            if (raw_camerax() <= -global.widescreen_half_diff)
             {
-                camerax_set(0);
+                camerax_set(-global.widescreen_half_diff);
             }
         }
         if (abs(k.hspeed) < 0.2)
@@ -2072,7 +2072,7 @@ if (con >= 150 && con < 250)
         {
             scr_depth();
         }
-        camerax_set(200 + global.widescreen_half_diff);
+        camerax_set(200 - global.widescreen_half_diff);
         con = 201;
     }
     if (con == 201)
@@ -2476,7 +2476,7 @@ if (con >= 250 && con <= 265)
             {
                 depth = 800000;
             }
-            camerax_set(200 + global.widescreen_half_diff);
+            camerax_set(200 - global.widescreen_half_diff);
             king = scr_dark_marker(439, 100, spr_king_kneel);
             king.siner = 0;
             part = 1;
@@ -3003,7 +3003,7 @@ if (con >= 350 && con < 700)
     {
         if (part == 0)
         {
-            camerax_set(200 + global.widescreen_half_diff);
+            camerax_set(200 - global.widescreen_half_diff);
             k = scr_dark_marker(598, 180, spr_krisr_kneel);
             s = scr_dark_marker(700, 166, spr_susiel_eye_dark_unhappy);
             with (k)
