@@ -1,0 +1,1 @@
+obj_mainchara.cutscene = 0;

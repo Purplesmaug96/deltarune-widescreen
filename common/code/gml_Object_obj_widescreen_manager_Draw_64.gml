@@ -19,6 +19,7 @@ if (scr_debug()) {
     txt += "\nwidescreen_div: " + string(global.widescreen_div);
     txt += "\nwidescreen_diff: " + string(global.widescreen_diff);
     if (variable_global_exists("menuno")) txt += "\nmenuno: " + string(global.menuno);
+    if (instance_exists(obj_mainchara) && obj_mainchara.cutscene == 1) txt += "\n(is cutscene)";
     txt += "\nTarget FPS: " + string(global.target_fps);
     txt += "\nFPS: " + string(fps);
 
