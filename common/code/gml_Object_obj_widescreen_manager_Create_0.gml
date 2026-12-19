@@ -206,3 +206,6 @@ room_start_patch = function() {
         }
     }
 }
+
+last_darkzone = -1;
+
