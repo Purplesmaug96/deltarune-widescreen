@@ -100,6 +100,13 @@ function d_rectangle(arg0, arg1, arg2, arg3, arg4)
     draw_rectangle(arg0, arg1, arg2 + off, arg3 + off, arg4);
 }
 
+function d_rectangle_fullscreen(outline) {
+    var off = (os_type == os_ps4 || os_type == os_ps5) ? 1 : 0;
+    var xx = raw_camerax();
+    var yy = raw_cameray();
+    draw_rectangle(xx, yy, xx + camerawidth() + off, yy + cameraheight() + off, 0);
+}
+
 function d_rectangle_outlined(arg0, arg1, arg2, arg3, outline)
 {
     var off = (os_type == os_ps4 || os_type == os_ps5) ? 1 : 0;
