@@ -24,8 +24,8 @@ if (boss == 1)
     }
     draw_set_alpha(battlealpha * max_battlealpha);
     draw_set_color(c_black);
-    xx = raw_camerax();
-    yy = raw_cameray();
+    var xx = raw_camerax();
+    var yy = raw_cameray();
     draw_rectangle(xx, yy, xx + ww, yy + hh, false);
     draw_set_alpha(1);
     if (instance_exists(obj_caterpillarchara))
@@ -38,4 +38,4 @@ if (boss == 1)
     }
 }
 draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, image_yscale, image_angle, image_blend, image_alpha);
-draw_sprite_ext(spr_ponman_eye_white, image_index, x + xx, y + yy, image_xscale, image_yscale, image_angle, c_red, image_alpha);
+draw_sprite_ext(spr_ponman_eye_white, image_index, x + eyex, y + eyey, image_xscale, image_yscale, image_angle, c_red, image_alpha);

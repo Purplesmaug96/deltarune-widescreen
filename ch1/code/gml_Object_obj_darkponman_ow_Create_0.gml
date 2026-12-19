@@ -73,13 +73,11 @@ if (tile_fade == 1 && boss == 1)
         tile_set_alpha(tilearray[i], 0);
     }
 }
-xx = 0;
-yy = 0;
+eyex = 0;
+eyey = 0;
 siner = 0;
 
 obj_widescreen_manager.room_start_patch();
 
-xx = raw_camerax();
-yy = raw_cameray();
 ww = camerawidth();
 hh = cameraheight();
