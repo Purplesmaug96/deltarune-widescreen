@@ -70,7 +70,7 @@ if (global.monster[myself] == 1)
                 hangsparktimer = 0;
                 shootmode = 2;
                 xmovement_finished = 0;
-                targetx = __view_get(e__VW.XView, 0) + 260;
+                targetx = camerax() + 260;
                 hangvspeed = 0;
                 hanghspeed = 0;
                 hangcon = 1;
@@ -348,7 +348,7 @@ if (global.monster[myself] == 1)
         scr_randomtarget();
         hangvspeed -= (1 * m);
         hangy += hangvspeed;
-        if ((y + hangy) <= (__view_get(e__VW.YView, 0) + 60))
+        if ((y + hangy) <= (cameray() + 60))
         {
             hangcon = 2;
             hangtimer = 0;
@@ -438,8 +438,8 @@ if (global.monster[myself] == 1)
 }
 if (global.myfight == 3)
 {
-    xx = __view_get(e__VW.XView, 0);
-    yy = __view_get(e__VW.YView, 0);
+    xx = camerax();
+    yy = cameray();
     if (acting == 1 && actcon == 0)
     {
         actcon = 1;
