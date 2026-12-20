@@ -38,26 +38,5 @@ if (darken == 0)
 }
 draw_set_alpha(darkamt / 20);
 draw_set_color(c_black);
-draw_rectangle(xx, yy, xx + global.widescreen_width, yy + 480, false);
+draw_rectangle(xx, yy, xx + camerawidth(), yy + cameraheight(), false);
 draw_set_alpha(1);
-
-enum e__VW
-{
-    XView,
-    YView,
-    WView,
-    HView,
-    Angle,
-    HBorder,
-    VBorder,
-    HSpeed,
-    VSpeed,
-    Object,
-    Visible,
-    XPort,
-    YPort,
-    WPort,
-    HPort,
-    Camera,
-    SurfaceID
-}
