@@ -38,6 +38,11 @@ if (c1 || c2 || c3 || c4) {
                 case room_myroom_dark:
                     fade = false;
             }
+        case 2:
+            // If obj_parallaxer_cyber(_2) exists, we have a background that this would draw over (bad)
+            if (instance_exists(obj_parallaxer_cyber) || instance_exists(obj_parallaxer_cyber_2)) {
+                exit;
+            }
     }
 
     if (string_starts_with(room_get_name(room), "room_shop")) {
