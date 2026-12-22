@@ -77,12 +77,12 @@ if (scr_debug()) {
 
     var magicx = (_gui_w / _cam_w);
     var magicy = (_gui_h / _cam_h);
-    var _gui_mx = (mouse_x - _cam_x) * magicx;
-    var _gui_my = (mouse_y - _cam_y) * magicy;
+    var _gui_mx = (mouse_x + 1 - _cam_x) * magicx;
+    var _gui_my = (mouse_y + 1 -_cam_y) * magicy;
     
     draw_set_colour(c_lime);
     // TODO: Does this need to be averaged. (the outline)
     // Probably not.
     d_rectangle_outlined(-_cam_x * magicx, -_cam_y * magicy, (room_width - _cam_x) * magicx, (room_height - _cam_y) * magicy, (magicx + magicy) / 2);
-    draw_rectangle(_gui_mx, _gui_my, _gui_mx + 10, _gui_my + 10, false);
+    draw_sprite_ext(spr_maus_cursor, 0, _gui_mx, _gui_my, magicx / 2, magicy / 2, 0, c_white, 1);
 }
