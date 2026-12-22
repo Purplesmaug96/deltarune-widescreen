@@ -219,3 +219,41 @@ function d_path(arg0, arg1, arg2, arg3)
     var off = (os_type == os_ps4 || os_type == os_ps5) ? 1 : 0;
     draw_path(arg0, arg1 + off, arg2 + off, arg3);
 }
+
+function d_path_width(path, x, y, width, absolute) {
+    var i, x0, y0, x1, y1;
+    var draw_colour = draw_get_colour();
+    for(i = 0;i <= path_get_number(path) - 2;i ++){
+         x0 = path_get_point_x(path, i);
+         y0 = path_get_point_y(path, i);
+         x1 = path_get_point_x(path, i + width);
+         y1 = path_get_point_y(path, i + width);
+         draw_line_colour_width(x0, y0, x1, y1, draw_colour, 2);
+         draw_circle_colour(x0, y0, 5, draw_colour, false);
+    }
+    i ++;
+    x0 = path_get_point_x(path, i);
+    y0 = path_get_point_y(path, i);
+    draw_circle_colour(x0, y0, 5, draw_colour);
+}
+
+function draw_sprite_tiled_x_ext(sprite, subimg, x_, y_, xscale, yscale, rot = 0, colour = draw_get_colour(), alpha = 1) {
+    var spr_w = sprite_get_width(sprite);
+    // var spr_h = sprite_get_height(sprite);
+    var width  = spr_w * xscale;
+    // var height = spr_h * yscale;
+
+    draw_sprite_ext(sprite, subimg, x_, y_, xscale, yscale, rot, colour, alpha);
+
+    var draw_x = x_;
+    while (draw_x > raw_camerax()) {
+        draw_x -= width;
+        draw_sprite_ext(sprite, subimg, draw_x, y_, xscale, yscale, rot, colour, alpha);
+    }
+
+    draw_x = x_;
+    while ((draw_x + width) < (raw_camerax() + camerawidth())) {
+        draw_x += width;
+        draw_sprite_ext(sprite, subimg, draw_x, y_, xscale, yscale, rot, colour, alpha);
+    }
+}
