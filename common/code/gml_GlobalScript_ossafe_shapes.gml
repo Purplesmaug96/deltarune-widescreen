@@ -217,6 +217,7 @@ function d_triangle_colour(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8,
 function d_path(arg0, arg1, arg2, arg3)
 {
     var off = (os_type == os_ps4 || os_type == os_ps5) ? 1 : 0;
+    if (global.native_res) { d_path_width(arg0, arg1 + off, arg2 + off, arg3); return; debug_message("asd")}
     draw_path(arg0, arg1 + off, arg2 + off, arg3);
 }
 
@@ -237,7 +238,7 @@ function d_path_width(path, x, y, width, absolute) {
     draw_circle_colour(x0, y0, 5, draw_colour);
 }
 
-function draw_sprite_tiled_x_ext(sprite, subimg, x_, y_, xscale, yscale, rot = 0, colour = draw_get_colour(), alpha = 1) {
+function draw_sprite_tiled_x_ext(sprite, subimg, x_, y_, xscale = 1, yscale = 1, rot = 0, colour = draw_get_colour(), alpha = 1) {
     var spr_w = sprite_get_width(sprite);
     // var spr_h = sprite_get_height(sprite);
     var width  = spr_w * xscale;

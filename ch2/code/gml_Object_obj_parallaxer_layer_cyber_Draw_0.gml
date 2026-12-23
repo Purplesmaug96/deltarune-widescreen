@@ -4,7 +4,8 @@ if (spr_height == 0)
 }
 if (shadoweffect == 0)
 {
-    scr_draw_sprite_tiled_area(sprite_index, image_index, x, y, x, y, x + room_width, y + spr_height, 1, 1, c_white, 1);
+    // scr_draw_sprite_tiled_area(sprite_index, image_index, x, y, x, y, x + room_width, y + spr_height, 1, 1, c_white, 1);
+    draw_sprite_tiled_x_ext(sprite_index, image_index, x, y)
 }
 if (shadoweffect == 1)
 {
@@ -19,20 +20,20 @@ if (shadoweffect == 1)
             draw_set_color(#02021D);
             draw_rectangle(0, 0, room_width, 4000, false);
             // scr_draw_sprite_tiled_area(spr_cyber_starry_sky, 0, 0, 4000, 0, 4000, x + room_width, (4000 + sprite_get_height(spr_cyber_starry_sky)) - 1, 1, 1, c_white, 1);
-            draw_sprite_tiled_x_ext(spr_cyber_starry_sky, 0, 0, 4000, 1, 1);
+            draw_sprite_tiled_x_ext(spr_cyber_starry_sky, 0, 0, 4000);
             var y_top = 3000 + (cameray() * 0.0125);
             // scr_draw_sprite_tiled_area(spr_cyber_starry_stars, 0, (camerax() * 0.00125) + xstart, y_top, (camerax() * 0.00125) + xstart, y_top, room_width, y_top + 1000, 1, 1, c_white, 1);
             // scr_draw_sprite_tiled_area(spr_cyber_starry_sky_black, 0, 0, 2100, 0, 2100, x + room_width, (2100 + sprite_get_height(spr_cyber_starry_sky_black)) - 1, 1, 1, c_white, 1);
-            draw_sprite_tiled_x_ext(spr_cyber_starry_stars, 0, (camerax() * 0.00125) + xstart, y_top, 1, 1);
-            draw_sprite_tiled_x_ext(spr_cyber_starry_sky_black, 0, 0, 2100, 1, 1);
+            draw_sprite_tiled_x_ext(spr_cyber_starry_stars, 0, (camerax() * 0.00125) + xstart, y_top);
+            draw_sprite_tiled_x_ext(spr_cyber_starry_sky_black, 0, 0, 2100);
             draw_set_color(c_black);
             draw_rectangle(0, 0, room_width, 2100, false);
             // scr_draw_sprite_tiled_area(spr_cyber_coaster_bg_tile, 0, 2720, 1400, 2720, 1400, room_width, 1400 + sprite_get_height(spr_cyber_coaster_bg_cityscape), 1, 1, c_white, 1);
             // scr_draw_sprite_tiled_area(spr_cyber_coaster_bg_cityscape, 0, 2720, 1488, 2720, 1488, room_width, 1488 + sprite_get_height(spr_cyber_coaster_bg_cityscape), 1, 1, c_white, 1);
-            draw_sprite_tiled_x_ext(spr_cyber_coaster_bg_tile, 0, 2720, 1400, 1, 1);
-            draw_sprite_tiled_x_ext(spr_cyber_coaster_bg_cityscape, 0, 2720, 1488, 1, 1);
+            draw_sprite_tiled_x_ext(spr_cyber_coaster_bg_tile, 0, 2720, 1400);
+            draw_sprite_tiled_x_ext(spr_cyber_coaster_bg_cityscape, 0, 2720, 1488);
         }
-        xx = camerax() * 0.95;
+        xx = raw_camerax() * 0.95;
         yy = (room == room_dw_cyber_teacup_final) ? 8500 : cameray();
         if (init == 0)
         {
